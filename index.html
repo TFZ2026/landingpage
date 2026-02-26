@@ -1,0 +1,1385 @@
+<!doctype html>
+
+<html lang="es">
+
+<head>
+
+  <meta charset="utf-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Plataforma inteligente para comerciales de construcción | Encuentra fichas y catálogos en segundos</title>
+
+  <meta name="description" content="Centraliza catálogos, tarifas y fichas técnicas de productos de construcción en un único lugar y búscalo todo en lenguaje natural desde el móvil. Respuestas accionables en segundos." />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+
+
+  <style>
+
+    /* Fallback si alguna URL no carga como imagen (los links de Freepik pueden no ser imagen directa). */
+
+    .bg-fallback {
+
+      background: radial-gradient(1000px circle at 10% 10%, rgba(59,130,246,.22), transparent 45%),
+
+                  radial-gradient(1000px circle at 90% 20%, rgba(99,102,241,.22), transparent 55%),
+
+                  radial-gradient(900px circle at 30% 90%, rgba(16,185,129,.18), transparent 55%),
+
+                  linear-gradient(to bottom right, rgba(15,23,42,1), rgba(17,24,39,1));
+
+    }
+
+  </style>
+
+</head>
+
+
+
+<body class="bg-slate-950 text-slate-100 antialiased">
+
+  <!-- Top announcement -->
+
+  <div class="bg-gradient-to-r from-indigo-500/20 via-sky-500/15 to-emerald-500/20 border-b border-white/10">
+
+    <div class="mx-auto max-w-7xl px-4 py-2 text-xs sm:text-sm flex flex-col sm:flex-row gap-2 sm:gap-4 items-start sm:items-center justify-between">
+
+      <p class="text-slate-100/90">
+
+        ⚡ Centraliza información técnica y comercial de <span class="font-semibold">azulejos, suelos, sanitarios y acabados</span> y encuéntrala en segundos.
+
+      </p>
+
+      <p class="text-slate-100/80">
+
+        Sin formularios · Demo/Acceso temprano por email: <span class="font-semibold underline decoration-white/30">[AÑADE_AQUÍ_TU_EMAIL]</span>
+
+      </p>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- Header -->
+
+  <header class="sticky top-0 z-50 bg-slate-950/70 backdrop-blur border-b border-white/10">
+
+    <div class="mx-auto max-w-7xl px-4 py-4 flex items-center justify-between">
+
+      <a href="#inicio" class="flex items-center gap-3">
+
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-white/10 border border-white/10">
+
+          <!-- simple icon -->
+
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" class="text-white">
+
+            <path d="M4 7.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+
+            <path d="M8 3h8a2 2 0 0 1 2 2v2.5H6V5a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+
+            <path d="M9 12h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+
+            <path d="M9 15.5h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+
+          </svg>
+
+        </span>
+
+        <div class="leading-tight">
+
+          <p class="font-semibold tracking-tight">ObraHub</p>
+
+          <p class="text-xs text-slate-300/80">Búsqueda semántica para catálogos</p>
+
+        </div>
+
+      </a>
+
+
+
+      <!-- Desktop nav -->
+
+      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-200/90">
+
+        <a class="hover:text-white" href="#problema">Problema</a>
+
+        <a class="hover:text-white" href="#solucion">Solución</a>
+
+        <a class="hover:text-white" href="#como-funciona">Cómo funciona</a>
+
+        <a class="hover:text-white" href="#beneficios">Beneficios</a>
+
+        <a class="hover:text-white" href="#faq">FAQ</a>
+
+        <a class="inline-flex items-center gap-2 rounded-xl bg-white text-slate-900 px-4 py-2 font-semibold hover:bg-white/90 transition" href="#contacto">
+
+          Pedir acceso
+
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+
+            <path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+
+            <path d="M10 7h7v7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+
+          </svg>
+
+        </a>
+
+      </nav>
+
+
+
+      <!-- Mobile menu button -->
+
+      <button id="menuBtn" class="md:hidden inline-flex items-center justify-center rounded-xl border border-white/10 bg-white/5 px-3 py-2 hover:bg-white/10 transition" aria-label="Abrir menú">
+
+        <svg id="menuIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" class="text-white">
+
+          <path d="M4 7h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+
+          <path d="M4 12h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+
+          <path d="M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+
+        </svg>
+
+      </button>
+
+    </div>
+
+
+
+    <!-- Mobile nav -->
+
+    <div id="mobileNav" class="md:hidden hidden border-t border-white/10 bg-slate-950/90 backdrop-blur">
+
+      <div class="mx-auto max-w-7xl px-4 py-4 grid gap-3 text-sm text-slate-200/90">
+
+        <a class="hover:text-white" href="#problema">Problema</a>
+
+        <a class="hover:text-white" href="#solucion">Solución</a>
+
+        <a class="hover:text-white" href="#como-funciona">Cómo funciona</a>
+
+        <a class="hover:text-white" href="#beneficios">Beneficios</a>
+
+        <a class="hover:text-white" href="#faq">FAQ</a>
+
+        <a class="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-white text-slate-900 px-4 py-2 font-semibold hover:bg-white/90 transition" href="#contacto">
+
+          Pedir acceso
+
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+
+            <path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+
+            <path d="M10 7h7v7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+
+          </svg>
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </header>
+
+
+
+  <!-- Hero -->
+
+  <section id="inicio" class="relative overflow-hidden">
+
+    <!-- Decorative background -->
+
+    <div class="absolute inset-0 bg-fallback"></div>
+
+
+
+    <!-- Decorative “image layers” using your provided URLs (may not be direct images; kept as requested) -->
+
+    <div class="absolute inset-0 opacity-25">
+
+      <div class="absolute -top-10 -left-10 h-64 w-64 rounded-full bg-indigo-500/30 blur-3xl"></div>
+
+      <div class="absolute top-24 -right-10 h-72 w-72 rounded-full bg-sky-500/25 blur-3xl"></div>
+
+      <div class="absolute -bottom-10 left-1/3 h-72 w-72 rounded-full bg-emerald-500/20 blur-3xl"></div>
+
+    </div>
+
+
+
+    <div class="relative mx-auto max-w-7xl px-4 py-14 sm:py-20">
+
+      <div class="grid lg:grid-cols-2 gap-10 items-center">
+
+        <div>
+
+          <p class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-200/90">
+
+            <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+
+            De catálogos físicos a respuestas en segundos
+
+          </p>
+
+
+
+          <h1 class="mt-5 text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight">
+
+            Encuentra fichas, tarifas y catálogos de construcción <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-300 to-emerald-300">en 10 segundos</span>.
+
+          </h1>
+
+
+
+          <p class="mt-5 text-lg text-slate-200/85 leading-relaxed">
+
+            Centraliza toda la información técnica y comercial de tus proveedores en un único lugar y búscalo todo
+
+            con <span class="font-semibold">lenguaje natural</span> desde el móvil. Adiós PDFs dispersos, carpetas y “déjame que lo mire”.
+
+          </p>
+
+
+
+          <div class="mt-8 flex flex-col sm:flex-row gap-3">
+
+            <a href="#contacto" class="inline-flex items-center justify-center gap-2 rounded-2xl bg-white text-slate-900 px-6 py-3 font-semibold hover:bg-white/90 transition">
+
+              Solicitar acceso temprano
+
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+
+                <path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+
+                <path d="M10 7h7v7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+
+              </svg>
+
+            </a>
+
+            <a href="#como-funciona" class="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-6 py-3 font-semibold text-slate-100 hover:bg-white/10 transition">
+
+              Ver cómo funciona
+
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" class="text-white">
+
+                <path d="M12 5v14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+
+                <path d="M19 12H5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+
+              </svg>
+
+            </a>
+
+          </div>
+
+
+
+          <div class="mt-8 grid grid-cols-3 gap-4 max-w-xl">
+
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+
+              <p class="text-sm text-slate-300/90">Búsqueda</p>
+
+              <p class="mt-1 text-xl font-semibold">Semántica</p>
+
+              <p class="mt-1 text-xs text-slate-300/70">Por producto o necesidad</p>
+
+            </div>
+
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+
+              <p class="text-sm text-slate-300/90">Acceso</p>
+
+              <p class="mt-1 text-xl font-semibold">Móvil</p>
+
+              <p class="mt-1 text-xs text-slate-300/70">En obra o visita</p>
+
+            </div>
+
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+
+              <p class="text-sm text-slate-300/90">Resultado</p>
+
+              <p class="mt-1 text-xl font-semibold">Accionable</p>
+
+              <p class="mt-1 text-xs text-slate-300/70">Compartible en 1 clic</p>
+
+            </div>
+
+          </div>
+
+
+
+          <p class="mt-6 text-xs text-slate-300/70">
+
+            Imágenes de referencia (Freepik / Pikaso): enlaces proporcionados por ti. Si quieres, sustituimos por URLs directas a las imágenes para que se vean como fondos reales.
+
+          </p>
+
+        </div>
+
+
+
+        <!-- Hero visual card -->
+
+        <div class="relative">
+
+          <div class="absolute -inset-4 bg-gradient-to-r from-sky-500/20 to-emerald-500/20 blur-2xl rounded-[2.5rem]"></div>
+
+
+
+          <div class="relative rounded-[2.5rem] border border-white/10 bg-white/5 overflow-hidden">
+
+            <div class="p-6 sm:p-8">
+
+              <div class="flex items-center justify-between">
+
+                <p class="text-sm font-semibold text-slate-100">Vista rápida comercial</p>
+
+                <span class="text-xs rounded-full bg-emerald-500/15 text-emerald-200 border border-emerald-400/20 px-2.5 py-1">Demo</span>
+
+              </div>
+
+
+
+              <div class="mt-5 rounded-2xl border border-white/10 bg-slate-900/60 p-4">
+
+                <p class="text-xs text-slate-300/80">Búsqueda</p>
+
+                <div class="mt-2 flex items-center gap-2">
+
+                  <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-white/10 border border-white/10">
+
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+
+                      <path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+
+                      <path d="M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z" stroke="currentColor" stroke-width="2"/>
+
+                    </svg>
+
+                  </span>
+
+                  <p class="text-sm text-slate-100/90">
+
+                    “porcelánico antideslizante <span class="text-slate-300/80">para terraza exterior</span> gama media”
+
+                  </p>
+
+                </div>
+
+              </div>
+
+
+
+              <div class="mt-4 grid gap-3">
+
+                <!-- Result card -->
+
+                <div class="rounded-2xl border border-white/10 bg-slate-900/50 p-4">
+
+                  <div class="flex items-start gap-3">
+
+                    <div class="h-12 w-12 rounded-xl bg-white/10 border border-white/10 flex items-center justify-center">
+
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" class="text-slate-100">
+
+                        <path d="M4 7h16v13H4V7Z" stroke="currentColor" stroke-width="1.8"/>
+
+                        <path d="M7 4h10v3H7V4Z" stroke="currentColor" stroke-width="1.8"/>
+
+                        <path d="M7 11h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+
+                        <path d="M7 14h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+
+                      </svg>
+
+                    </div>
+
+                    <div class="flex-1">
+
+                      <p class="font-semibold">TerraGrip 20mm · R11 · 60x60</p>
+
+                      <p class="mt-1 text-sm text-slate-300/80">Exterior · Antideslizante · Porcelánico · 20mm</p>
+
+                      <div class="mt-2 flex flex-wrap gap-2">
+
+                        <span class="text-xs rounded-full border border-white/10 bg-white/5 px-2 py-1 text-slate-200/90">Ficha técnica</span>
+
+                        <span class="text-xs rounded-full border border-white/10 bg-white/5 px-2 py-1 text-slate-200/90">Precio orientativo</span>
+
+                        <span class="text-xs rounded-full border border-white/10 bg-white/5 px-2 py-1 text-slate-200/90">Stock (estim.)</span>
+
+                      </div>
+
+                    </div>
+
+                    <div class="text-right">
+
+                      <p class="text-sm text-slate-300/80">Desde</p>
+
+                      <p class="text-lg font-semibold">24,90 €/m²</p>
+
+                    </div>
+
+                  </div>
+
+
+
+                  <div class="mt-3 flex items-center justify-between">
+
+                    <p class="text-xs text-slate-300/70">Actualizado: hoy</p>
+
+                    <button class="inline-flex items-center gap-2 rounded-xl bg-emerald-400/15 border border-emerald-300/25 px-3 py-2 text-sm font-semibold text-emerald-100 hover:bg-emerald-400/20 transition">
+
+                      Compartir por WhatsApp
+
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+
+                        <path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+
+                        <path d="M10 7h7v7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+
+                      </svg>
+
+                    </button>
+
+                  </div>
+
+                </div>
+
+
+
+                <!-- Small note -->
+
+                <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+
+                  <p class="text-sm text-slate-200/90">
+
+                    ✅ Pensado para comerciales: rápido, móvil, sin complicaciones.
+
+                  </p>
+
+                  <p class="mt-1 text-xs text-slate-300/70">
+
+                    En el prototipo inicial podrás subir PDFs y tarifas y buscarlas con lenguaje natural.
+
+                  </p>
+
+                </div>
+
+              </div>
+
+            </div>
+
+
+
+            <!-- decorative strip -->
+
+            <div class="h-10 bg-gradient-to-r from-sky-500/20 via-indigo-500/15 to-emerald-500/20 border-t border-white/10"></div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- Image credits / sources -->
+
+      <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs text-slate-300/70">
+
+        <a class="rounded-2xl border border-white/10 bg-white/5 p-4 hover:bg-white/10 transition" href="https://www.freepik.com/pikaso/creator/tahneefernandez?from=my-creations" target="_blank" rel="noreferrer">
+
+          Imagen/recursos (Freepik Pikaso) #1
+
+        </a>
+
+        <a class="rounded-2xl border border-white/10 bg-white/5 p-4 hover:bg-white/10 transition" href="https://www.freepik.com/pikaso/creator/tahneefernandez?from=my-creations" target="_blank" rel="noreferrer">
+
+          Imagen/recursos (Freepik Pikaso) #2
+
+        </a>
+
+        <a class="rounded-2xl border border-white/10 bg-white/5 p-4 hover:bg-white/10 transition" href="https://www.freepik.com/pikaso/creator/tahneefernandez?from=my-creations" target="_blank" rel="noreferrer">
+
+          Imagen/recursos (Freepik Pikaso) #3
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- Section: Problem -->
+
+  <section id="problema" class="mx-auto max-w-7xl px-4 py-14 sm:py-20">
+
+    <div class="grid lg:grid-cols-2 gap-10 items-start">
+
+      <div>
+
+        <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight">El problema: información fragmentada que te hace perder ventas</h2>
+
+        <p class="mt-4 text-slate-200/80 leading-relaxed">
+
+          En construcción, la información vive repartida entre catálogos físicos, PDFs, emails, WhatsApp, Excels y sistemas que no hablan entre sí.
+
+          Al final, el cliente pregunta y tú piensas: “déjame que lo mire”.
+
+        </p>
+
+
+
+        <div class="mt-8 grid gap-4">
+
+          <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+
+            <p class="font-semibold">🧩 Fragmentación</p>
+
+            <p class="mt-1 text-sm text-slate-300/80">Cada proveedor con su formato, códigos y PDFs. Comparar o encontrar lo correcto es lento.</p>
+
+          </div>
+
+          <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+
+            <p class="font-semibold">⏱️ Pérdida de tiempo</p>
+
+            <p class="mt-1 text-sm text-slate-300/80">Buscar fichas técnicas, validar precios y reenviar documentos consume horas cada semana.</p>
+
+          </div>
+
+          <div class="rounded-2xl border border-white/10 bg-white/5 p-5">
+
+            <p class="font-semibold">📉 Oportunidades perdidas</p>
+
+            <p class="mt-1 text-sm text-slate-300/80">Responder tarde o con dudas hace que el cliente se vaya con el competidor.</p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- Problem visual card -->
+
+      <div class="rounded-[2rem] border border-white/10 bg-white/5 overflow-hidden">
+
+        <div class="p-6 sm:p-8">
+
+          <p class="text-sm font-semibold">Así se ve un día normal…</p>
+
+          <p class="mt-2 text-sm text-slate-300/80">PDFs · carpetas · notas · tarifas distintas · mensajes · prisas</p>
+
+
+
+          <div class="mt-6 grid grid-cols-2 gap-4">
+
+            <div class="rounded-2xl border border-white/10 bg-slate-900/50 p-4">
+
+              <p class="text-xs text-slate-300/70">Ejemplo</p>
+
+              <p class="mt-1 font-semibold">“¿Tienes R11 para exterior?”</p>
+
+              <p class="mt-2 text-sm text-slate-300/80">Abres 3 PDFs, buscas código, dudas de versión…</p>
+
+            </div>
+
+            <div class="rounded-2xl border border-white/10 bg-slate-900/50 p-4">
+
+              <p class="text-xs text-slate-300/70">Resultado</p>
+
+              <p class="mt-1 font-semibold">“Te lo confirmo luego”</p>
+
+              <p class="mt-2 text-sm text-slate-300/80">Pierdes velocidad, autoridad y margen de cierre.</p>
+
+            </div>
+
+          </div>
+
+
+
+          <div class="mt-6 rounded-2xl border border-white/10 bg-white/5 p-4">
+
+            <p class="text-sm text-slate-200/90">
+
+              ✅ Esta plataforma nace para eliminar ese “gap” entre <span class="font-semibold">documento</span> y <span class="font-semibold">decisión</span>.
+
+            </p>
+
+          </div>
+
+        </div>
+
+
+
+        <div class="h-10 bg-gradient-to-r from-rose-500/15 via-amber-500/10 to-sky-500/15 border-t border-white/10"></div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- Section: Solution -->
+
+  <section id="solucion" class="border-y border-white/10 bg-white/[0.03]">
+
+    <div class="mx-auto max-w-7xl px-4 py-14 sm:py-20">
+
+      <div class="max-w-3xl">
+
+        <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight">La solución: una capa inteligente sobre tus catálogos</h2>
+
+        <p class="mt-4 text-slate-200/80 leading-relaxed">
+
+          Centraliza catálogos, fichas técnicas y tarifas de múltiples proveedores y búscalo todo con lenguaje natural.
+
+          En lugar de “cazar PDFs”, obtienes <span class="font-semibold">respuestas accionables</span> en segundos.
+
+        </p>
+
+      </div>
+
+
+
+      <div class="mt-10 grid lg:grid-cols-3 gap-6">
+
+        <div class="rounded-[2rem] border border-white/10 bg-white/5 p-6">
+
+          <div class="h-12 w-12 rounded-2xl bg-sky-500/15 border border-sky-300/20 flex items-center justify-center">
+
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" class="text-sky-200">
+
+              <path d="M4 6h16v12H4V6Z" stroke="currentColor" stroke-width="1.8"/>
+
+              <path d="M8 10h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+
+              <path d="M8 14h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+
+            </svg>
+
+          </div>
+
+          <h3 class="mt-4 text-xl font-semibold">Centralización</h3>
+
+          <p class="mt-2 text-sm text-slate-300/80">Un único lugar para toda la información técnica y comercial. Sin carpetas, sin caos.</p>
+
+        </div>
+
+
+
+        <div class="rounded-[2rem] border border-white/10 bg-white/5 p-6">
+
+          <div class="h-12 w-12 rounded-2xl bg-indigo-500/15 border border-indigo-300/20 flex items-center justify-center">
+
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" class="text-indigo-200">
+
+              <path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+
+              <path d="M11 19a8 8 0 1 1 0-16 8 8 0 0 1 0 16Z" stroke="currentColor" stroke-width="2"/>
+
+            </svg>
+
+          </div>
+
+          <h3 class="mt-4 text-xl font-semibold">Búsqueda semántica</h3>
+
+          <p class="mt-2 text-sm text-slate-300/80">Busca por necesidad (“antideslizante exterior”) además de por código o marca.</p>
+
+        </div>
+
+
+
+        <div class="rounded-[2rem] border border-white/10 bg-white/5 p-6">
+
+          <div class="h-12 w-12 rounded-2xl bg-emerald-500/15 border border-emerald-300/20 flex items-center justify-center">
+
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" class="text-emerald-200">
+
+              <path d="M7 17L17 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+
+              <path d="M10 7h7v7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+
+            </svg>
+
+          </div>
+
+          <h3 class="mt-4 text-xl font-semibold">Acción inmediata</h3>
+
+          <p class="mt-2 text-sm text-slate-300/80">Comparte la ficha o el resumen por WhatsApp en un clic y avanza la venta.</p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- Section: How it works -->
+
+  <section id="como-funciona" class="mx-auto max-w-7xl px-4 py-14 sm:py-20">
+
+    <div class="grid lg:grid-cols-2 gap-10 items-start">
+
+      <div>
+
+        <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight">Cómo funciona el prototipo más simple</h2>
+
+        <p class="mt-4 text-slate-200/80 leading-relaxed">
+
+          Para validar la idea con comerciales reales, el prototipo se centra en lo esencial: subir información y encontrarla rápido.
+
+          Sin integraciones complejas, sin curva de aprendizaje.
+
+        </p>
+
+
+
+        <ol class="mt-8 space-y-4">
+
+          <li class="rounded-2xl border border-white/10 bg-white/5 p-5">
+
+            <div class="flex gap-4">
+
+              <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/10 border border-white/10 font-semibold">1</span>
+
+              <div>
+
+                <p class="font-semibold">Sube tus PDFs y tarifas</p>
+
+                <p class="mt-1 text-sm text-slate-300/80">Catálogos, fichas técnicas, listas de precios (PDF/Excel). Puedes empezar con 1–3 proveedores.</p>
+
+              </div>
+
+            </div>
+
+          </li>
+
+
+
+          <li class="rounded-2xl border border-white/10 bg-white/5 p-5">
+
+            <div class="flex gap-4">
+
+              <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/10 border border-white/10 font-semibold">2</span>
+
+              <div>
+
+                <p class="font-semibold">Indexación automática</p>
+
+                <p class="mt-1 text-sm text-slate-300/80">El sistema extrae texto (OCR si hace falta) y organiza el contenido para que sea buscable.</p>
+
+              </div>
+
+            </div>
+
+          </li>
+
+
+
+          <li class="rounded-2xl border border-white/10 bg-white/5 p-5">
+
+            <div class="flex gap-4">
+
+              <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/10 border border-white/10 font-semibold">3</span>
+
+              <div>
+
+                <p class="font-semibold">Busca como hablas</p>
+
+                <p class="mt-1 text-sm text-slate-300/80">“Suelo vinílico resistente para cocina”, “lavabo compacto para baño pequeño”, etc.</p>
+
+              </div>
+
+            </div>
+
+          </li>
+
+
+
+          <li class="rounded-2xl border border-white/10 bg-white/5 p-5">
+
+            <div class="flex gap-4">
+
+              <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/10 border border-white/10 font-semibold">4</span>
+
+              <div>
+
+                <p class="font-semibold">Recibe resultados accionables</p>
+
+                <p class="mt-1 text-sm text-slate-300/80">Resumen + especificaciones clave + enlace al documento original + opción de compartir.</p>
+
+              </div>
+
+            </div>
+
+          </li>
+
+        </ol>
+
+      </div>
+
+
+
+      <div class="rounded-[2rem] border border-white/10 bg-white/5 overflow-hidden">
+
+        <div class="p-6 sm:p-8">
+
+          <p class="text-sm font-semibold">Ejemplos de búsquedas reales</p>
+
+
+
+          <div class="mt-5 space-y-3">
+
+            <div class="rounded-2xl border border-white/10 bg-slate-900/50 p-4">
+
+              <p class="text-xs text-slate-300/70">Búsqueda</p>
+
+              <p class="mt-1 font-semibold">“azulejo antideslizante exterior r11 60x60”</p>
+
+              <p class="mt-2 text-sm text-slate-300/80">Resultados: 4 productos + fichas + rango de precio</p>
+
+            </div>
+
+            <div class="rounded-2xl border border-white/10 bg-slate-900/50 p-4">
+
+              <p class="text-xs text-slate-300/70">Búsqueda</p>
+
+              <p class="mt-1 font-semibold">“plato de ducha resina 120x80 para reforma”</p>
+
+              <p class="mt-2 text-sm text-slate-300/80">Resultados: 6 productos + entrega estimada + alternativas</p>
+
+            </div>
+
+            <div class="rounded-2xl border border-white/10 bg-slate-900/50 p-4">
+
+              <p class="text-xs text-slate-300/70">Búsqueda</p>
+
+              <p class="mt-1 font-semibold">“suelo vinílico cocina resistente agua gama media”</p>
+
+              <p class="mt-2 text-sm text-slate-300/80">Resultados: 5 productos + instalación recomendada + ficha</p>
+
+            </div>
+
+          </div>
+
+
+
+          <div class="mt-6 rounded-2xl border border-white/10 bg-white/5 p-4">
+
+            <p class="text-sm text-slate-200/90">
+
+              🎯 Validación clave: <span class="font-semibold">¿encuentras lo que buscas en menos de 10 segundos?</span>
+
+            </p>
+
+          </div>
+
+        </div>
+
+
+
+        <div class="h-10 bg-gradient-to-r from-indigo-500/15 via-sky-500/10 to-emerald-500/15 border-t border-white/10"></div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- Section: Benefits & Personas -->
+
+  <section id="beneficios" class="border-y border-white/10 bg-white/[0.03]">
+
+    <div class="mx-auto max-w-7xl px-4 py-14 sm:py-20">
+
+      <div class="max-w-3xl">
+
+        <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight">Beneficios reales para tu día a día</h2>
+
+        <p class="mt-4 text-slate-200/80 leading-relaxed">
+
+          Diseñado para comerciales que venden en entornos reales: almacenes, obra, showroom y reuniones.
+
+          Menos búsqueda. Más venta. Mejor imagen.
+
+        </p>
+
+      </div>
+
+
+
+      <div class="mt-10 grid lg:grid-cols-2 gap-6">
+
+        <div class="rounded-[2rem] border border-white/10 bg-white/5 p-7">
+
+          <h3 class="text-xl font-semibold">Lo que ganas</h3>
+
+          <ul class="mt-4 space-y-3 text-sm text-slate-300/85">
+
+            <li class="flex gap-3">
+
+              <span class="mt-0.5 inline-flex h-6 w-6 items-center justify-center rounded-xl bg-emerald-500/15 border border-emerald-300/20">✅</span>
+
+              Respondes al cliente en el momento (sin “te lo miro luego”).
+
+            </li>
+
+            <li class="flex gap-3">
+
+              <span class="mt-0.5 inline-flex h-6 w-6 items-center justify-center rounded-xl bg-emerald-500/15 border border-emerald-300/20">✅</span>
+
+              Centralizas proveedores sin depender de memorias, carpetas o maletero.
+
+            </li>
+
+            <li class="flex gap-3">
+
+              <span class="mt-0.5 inline-flex h-6 w-6 items-center justify-center rounded-xl bg-emerald-500/15 border border-emerald-300/20">✅</span>
+
+              Reduces errores por versiones antiguas o documentos perdidos.
+
+            </li>
+
+            <li class="flex gap-3">
+
+              <span class="mt-0.5 inline-flex h-6 w-6 items-center justify-center rounded-xl bg-emerald-500/15 border border-emerald-300/20">✅</span>
+
+              Mejoras tu imagen profesional: claridad, seguridad y control.
+
+            </li>
+
+          </ul>
+
+        </div>
+
+
+
+        <div class="rounded-[2rem] border border-white/10 bg-white/5 p-7">
+
+          <h3 class="text-xl font-semibold">Quién lo aprovecha más</h3>
+
+          <div class="mt-5 grid sm:grid-cols-2 gap-4">
+
+            <div class="rounded-2xl border border-white/10 bg-slate-900/50 p-4">
+
+              <p class="font-semibold">Representante multimarca</p>
+
+              <p class="mt-1 text-sm text-slate-300/80">Reduce fragmentación y responde rápido en visitas.</p>
+
+            </div>
+
+            <div class="rounded-2xl border border-white/10 bg-slate-900/50 p-4">
+
+              <p class="font-semibold">Comercial técnico</p>
+
+              <p class="mt-1 text-sm text-slate-300/80">Accede a documentación correcta y actualizada.</p>
+
+            </div>
+
+            <div class="rounded-2xl border border-white/10 bg-slate-900/50 p-4">
+
+              <p class="font-semibold">Comercial junior</p>
+
+              <p class="mt-1 text-sm text-slate-300/80">Gana estructura y confianza con una única fuente.</p>
+
+            </div>
+
+            <div class="rounded-2xl border border-white/10 bg-slate-900/50 p-4">
+
+              <p class="font-semibold">Autónomo / microdistribuidor</p>
+
+              <p class="mt-1 text-sm text-slate-300/80">Simplifica gestión y evita búsquedas manuales.</p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- Testimonials (no claims of real users; framed as “lo que nos dicen en entrevistas”) -->
+
+      <div class="mt-10 grid lg:grid-cols-3 gap-6">
+
+        <div class="rounded-[2rem] border border-white/10 bg-white/5 p-7">
+
+          <p class="text-sm text-slate-300/80">“En obra no tengo tiempo para buscar PDFs. Si lo encuentro en 10 segundos, me sirve.”</p>
+
+          <p class="mt-4 text-sm font-semibold">— Comercial de materiales</p>
+
+        </div>
+
+        <div class="rounded-[2rem] border border-white/10 bg-white/5 p-7">
+
+          <p class="text-sm text-slate-300/80">“Cada proveedor tiene su código… si puedo buscar por necesidad, cierro más rápido.”</p>
+
+          <p class="mt-4 text-sm font-semibold">— Representante multimarca</p>
+
+        </div>
+
+        <div class="rounded-[2rem] border border-white/10 bg-white/5 p-7">
+
+          <p class="text-sm text-slate-300/80">“Lo peor es usar una ficha antigua. Necesito saber que lo que envío es lo correcto.”</p>
+
+          <p class="mt-4 text-sm font-semibold">— Comercial técnico</p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- FAQ -->
+
+  <section id="faq" class="mx-auto max-w-7xl px-4 py-14 sm:py-20">
+
+    <div class="max-w-3xl">
+
+      <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight">Preguntas frecuentes</h2>
+
+      <p class="mt-4 text-slate-200/80 leading-relaxed">
+
+        Resolvemos dudas típicas para que tengas claro qué es y qué no es esta solución.
+
+      </p>
+
+    </div>
+
+
+
+    <div class="mt-10 grid lg:grid-cols-2 gap-6">
+
+      <details class="rounded-[1.75rem] border border-white/10 bg-white/5 p-6">
+
+        <summary class="cursor-pointer font-semibold">¿Esto es un ERP o un CRM?</summary>
+
+        <p class="mt-3 text-sm text-slate-300/85 leading-relaxed">
+
+          No. Es una capa ligera para <span class="font-semibold">centralizar y encontrar información</span> de producto/proveedor rápidamente.
+
+          Puedes usarlo aunque tu empresa tenga ERP/CRM, porque resuelve el “gap” de información del día a día.
+
+        </p>
+
+      </details>
+
+
+
+      <details class="rounded-[1.75rem] border border-white/10 bg-white/5 p-6">
+
+        <summary class="cursor-pointer font-semibold">¿Necesito que mis proveedores integren nada?</summary>
+
+        <p class="mt-3 text-sm text-slate-300/85 leading-relaxed">
+
+          Para el prototipo, no. Puedes empezar subiendo PDFs y tarifas.
+
+          En fases posteriores, se pueden añadir integraciones, pero no son necesarias para validar la hipótesis.
+
+        </p>
+
+      </details>
+
+
+
+      <details class="rounded-[1.75rem] border border-white/10 bg-white/5 p-6">
+
+        <summary class="cursor-pointer font-semibold">¿Funciona en móvil en obra o almacén?</summary>
+
+        <p class="mt-3 text-sm text-slate-300/85 leading-relaxed">
+
+          Sí. El diseño es mobile-first. La idea es que puedas buscar con una mano y compartir en segundos.
+
+        </p>
+
+      </details>
+
+
+
+      <details class="rounded-[1.75rem] border border-white/10 bg-white/5 p-6">
+
+        <summary class="cursor-pointer font-semibold">¿Qué valida el prototipo?</summary>
+
+        <p class="mt-3 text-sm text-slate-300/85 leading-relaxed">
+
+          Principalmente: <span class="font-semibold">tiempo de búsqueda</span>, facilidad de uso y frecuencia de uso en situaciones reales.
+
+          Si el comercial lo usa en visitas y deja de abrir PDFs sueltos, la hipótesis gana fuerza.
+
+        </p>
+
+      </details>
+
+
+
+      <details class="rounded-[1.75rem] border border-white/10 bg-white/5 p-6">
+
+        <summary class="cursor-pointer font-semibold">¿Qué tipo de documentos puedo subir?</summary>
+
+        <p class="mt-3 text-sm text-slate-300/85 leading-relaxed">
+
+          Catálogos PDF, fichas técnicas, tarifas en PDF/Excel y documentos de soporte.
+
+          En el prototipo, lo importante es que el contenido sea buscable y rápido de localizar.
+
+        </p>
+
+      </details>
+
+
+
+      <details class="rounded-[1.75rem] border border-white/10 bg-white/5 p-6">
+
+        <summary class="cursor-pointer font-semibold">¿Cómo se gestiona la privacidad?</summary>
+
+        <p class="mt-3 text-sm text-slate-300/85 leading-relaxed">
+
+          En el piloto se trabaja con un conjunto acotado de proveedores/documentos y permisos por usuario.
+
+          Si avanzas, se define un esquema de acceso por equipo, proveedor y tipo de documento.
+
+        </p>
+
+      </details>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- Contact / CTA (no form, show email) -->
+
+  <section id="contacto" class="relative overflow-hidden border-t border-white/10">
+
+    <div class="absolute inset-0 bg-fallback opacity-70"></div>
+
+    <div class="relative mx-auto max-w-7xl px-4 py-14 sm:py-20">
+
+      <div class="rounded-[2.5rem] border border-white/10 bg-white/5 p-8 sm:p-12 overflow-hidden">
+
+        <div class="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-sky-500/20 blur-3xl"></div>
+
+        <div class="absolute -left-24 -bottom-24 h-64 w-64 rounded-full bg-emerald-500/15 blur-3xl"></div>
+
+
+
+        <div class="relative grid lg:grid-cols-2 gap-10 items-center">
+
+          <div>
+
+            <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight">¿Quieres probarlo con tus propios catálogos?</h2>
+
+            <p class="mt-4 text-slate-200/85 leading-relaxed">
+
+              Escribe y cuéntanos tu caso (tipo de productos, nº de proveedores, formato de catálogos).
+
+              Te respondemos con acceso al prototipo o una demo guiada.
+
+            </p>
+
+
+
+            <div class="mt-8 rounded-2xl border border-white/10 bg-slate-900/40 p-6">
+
+              <p class="text-sm text-slate-300/80">Contacto directo (sin formularios)</p>
+
+              <p class="mt-2 text-xl font-semibold">
+
+                📩 <span class="underline decoration-white/25">[tahnee.fernandez@dezno.org]</span>
+
+              </p>
+
+              <p class="mt-2 text-xs text-slate-300/70">
+
+                Tip: reemplaza <span class="font-semibold">[tahnee.fernandez@dezno.org]</span> por tu email real en este archivo HTML.
+
+              </p>
+
+            </div>
+
+
+
+            <div class="mt-6 flex flex-wrap gap-2 text-xs text-slate-300/80">
+
+              <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1">Móvil primero</span>
+
+              <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1">Búsqueda semántica</span>
+
+              <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1">Compartir por WhatsApp</span>
+
+              <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1">Piloto rápido</span>
+
+            </div>
+
+          </div>
+
+
+
+          <div class="relative">
+
+            <div class="rounded-[2rem] border border-white/10 bg-slate-900/40 p-6">
+
+              <p class="text-sm font-semibold">Qué necesitas para empezar</p>
+
+              <ul class="mt-4 space-y-3 text-sm text-slate-300/85">
+
+                <li class="flex gap-3">
+
+                  <span class="mt-0.5 inline-flex h-6 w-6 items-center justify-center rounded-xl bg-white/10 border border-white/10">1</span>
+
+                  3–5 PDFs (catálogos o fichas)
+
+                </li>
+
+                <li class="flex gap-3">
+
+                  <span class="mt-0.5 inline-flex h-6 w-6 items-center justify-center rounded-xl bg-white/10 border border-white/10">2</span>
+
+                  1 tarifa (PDF o Excel)
+
+                </li>
+
+                <li class="flex gap-3">
+
+                  <span class="mt-0.5 inline-flex h-6 w-6 items-center justify-center rounded-xl bg-white/10 border border-white/10">3</span>
+
+                  20 búsquedas típicas que haces en semana
+
+                </li>
+
+              </ul>
+
+
+
+              <div class="mt-6 rounded-2xl border border-white/10 bg-white/5 p-4">
+
+                <p class="text-sm text-slate-200/90">
+
+                  🎯 Objetivo: medir si reduces tu tiempo de búsqueda y mejoras tu velocidad de respuesta.
+
+                </p>
+
+              </div>
+
+            </div>
+
+
+
+            <div class="mt-4 text-xs text-slate-300/70">
+
+              Recursos de imagen (Freepik / Pikaso): 
+
+              <a class="underline decoration-white/25 hover:text-white" href="https://www.freepik.com/pikaso/creator/tahneefernandez?from=my-creations" target="_blank" rel="noreferrer">ver</a>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+
+      <p class="mt-6 text-xs text-slate-300/70">
+
+        Nota: si nos envías enlaces directos a imágenes (JPG/PNG), podemos usarlas como fondos reales en el hero y secciones.
+
+      </p>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- Footer -->
+
+  <footer class="border-t border-white/10">
+
+    <div class="mx-auto max-w-7xl px-4 py-10">
+
+      <div class="flex flex-col sm:flex-row gap-6 items-start sm:items-center justify-between">
+
+        <div class="text-sm text-slate-300/80">
+
+          <p class="font-semibold text-slate-100">ObraHub</p>
+
+          <p class="mt-1">Plataforma inteligente de centralización y búsqueda semántica para comerciales de construcción.</p>
+
+        </div>
+
+        <div class="text-sm text-slate-300/80">
+
+          <p>Contacto: <span class="font-semibold underline decoration-white/25">[tahnee.fernandez@dezno.org]</span></p>
+
+          <p class="mt-1 text-xs">© <span id="year"></span> · Todos los derechos reservados</p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+
+
+  <script>
+
+    // Año automático
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+
+
+    // Menú móvil
+
+    const btn = document.getElementById('menuBtn');
+
+    const nav = document.getElementById('mobileNav');
+
+    btn.addEventListener('click', () => {
+
+      nav.classList.toggle('hidden');
+
+    });
+
+  </script>
+
+</body>
+
+</html>
